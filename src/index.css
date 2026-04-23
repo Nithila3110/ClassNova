@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
 
 *,
 *::before,
@@ -8,43 +8,129 @@
   padding: 0;
 }
 
+/* ══════════════════════════════════════════════════════════
+   LIGHT THEME TOKENS
+══════════════════════════════════════════════════════════ */
 :root {
-  --bg-page: #f5f4f2;
-  --bg-card: #ffffff;
-  --bg-subtle: #f9f8f6;
-  --bg-input: #f5f4f2;
+  color-scheme: light;
 
-  --border: #e8e6e1;
-  --border-focus: #a8a29e;
+  --bg-page:   #f0eee9;
+  --bg-card:   rgba(255, 255, 255, 0.82);
+  --bg-card-solid: #ffffff;
+  --bg-subtle: rgba(246, 244, 240, 0.9);
+  --bg-input:  rgba(244, 242, 238, 0.95);
+  --bg-mesh-a: radial-gradient(ellipse 80% 60% at 20% 0%,  rgba(109,106,255,0.12) 0%, transparent 70%);
+  --bg-mesh-b: radial-gradient(ellipse 70% 50% at 80% 100%, rgba(16,185,129,0.08) 0%, transparent 70%);
+  --bg-glass-border: rgba(255,255,255,0.6);
 
-  --text-primary: #1c1917;
+  --border:        rgba(220, 216, 208, 0.9);
+  --border-focus:  #a8a29e;
+  --border-glow:   rgba(109, 106, 255, 0.18);
+
+  --text-primary:   #1c1917;
   --text-secondary: #78716c;
-  --text-muted: #a8a29e;
+  --text-muted:     #a8a29e;
 
-  --accent: #6d6aff;
-  --accent-soft: rgba(109, 106, 255, 0.09);
+  --accent:        #6d6aff;
+  --accent-soft:   rgba(109, 106, 255, 0.10);
   --accent-border: rgba(109, 106, 255, 0.22);
+  --accent-glow:   rgba(109, 106, 255, 0.25);
 
-  --green: #16a34a;
-  --green-soft: rgba(22, 163, 74, 0.09);
+  --green:       #16a34a;
+  --green-soft:  rgba(22, 163, 74, 0.09);
+  --amber:       #b45309;
+  --amber-soft:  rgba(180, 83, 9, 0.08);
+  --rose:        #be185d;
+  --rose-soft:   rgba(190, 24, 93, 0.08);
 
-  --amber: #b45309;
-  --amber-soft: rgba(180, 83, 9, 0.08);
+  --shadow-xs: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.07);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --shadow-glow: 0 0 20px rgba(109,106,255,0.15), 0 4px 20px rgba(0,0,0,0.09);
 
-  --rose: #be185d;
-  --rose-soft: rgba(190, 24, 93, 0.08);
-
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-
-  --radius-card: 16px;
-  --radius-btn: 10px;
-  --radius-input: 10px;
+  --radius-card:  18px;
+  --radius-btn:   11px;
+  --radius-input: 11px;
 
   --transition: 0.2s ease;
+
+  /* Header */
+  --header-bg:     rgba(240, 238, 233, 0.88);
+  --header-border: rgba(220,216,208,0.8);
+
+  /* Pulse */
+  --pulse-bg:    rgba(109,106,255,0.06);
+  --pulse-border: rgba(109,106,255,0.18);
+
+  /* Impact banner */
+  --banner-bg: linear-gradient(135deg, rgba(109,106,255,0.08) 0%, rgba(16,185,129,0.06) 100%);
+  --banner-border: rgba(109,106,255,0.2);
+
+  /* Session code */
+  --code-bg:     rgba(109,106,255,0.07);
+  --code-border: rgba(109,106,255,0.22);
+  --code-text:   #6d6aff;
 }
 
+/* ══════════════════════════════════════════════════════════
+   DARK THEME TOKENS
+══════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page:   #080c18;
+  --bg-card:   rgba(18, 24, 42, 0.72);
+  --bg-card-solid: #0f1628;
+  --bg-subtle: rgba(22, 30, 54, 0.8);
+  --bg-input:  rgba(22, 30, 54, 0.9);
+  --bg-mesh-a: radial-gradient(ellipse 80% 60% at 20% 0%,  rgba(109,106,255,0.22) 0%, transparent 65%);
+  --bg-mesh-b: radial-gradient(ellipse 70% 50% at 80% 100%, rgba(16,185,129,0.14) 0%, transparent 65%);
+  --bg-glass-border: rgba(255,255,255,0.08);
+
+  --border:       rgba(255,255,255,0.08);
+  --border-focus: rgba(109,106,255,0.5);
+  --border-glow:  rgba(109,106,255,0.35);
+
+  --text-primary:   #f0f0ff;
+  --text-secondary: #9da4c4;
+  --text-muted:     #5c6380;
+
+  --accent:        #8b89ff;
+  --accent-soft:   rgba(139, 137, 255, 0.12);
+  --accent-border: rgba(139, 137, 255, 0.28);
+  --accent-glow:   rgba(139, 137, 255, 0.35);
+
+  --green:       #34d399;
+  --green-soft:  rgba(52, 211, 153, 0.12);
+  --amber:       #fbbf24;
+  --amber-soft:  rgba(251, 191, 36, 0.10);
+  --rose:        #f472b6;
+  --rose-soft:   rgba(244, 114, 182, 0.10);
+
+  --shadow-xs:   0 1px 3px rgba(0,0,0,0.3);
+  --shadow-sm:   0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg:   0 8px 40px rgba(0,0,0,0.6);
+  --shadow-glow: 0 0 30px rgba(109,106,255,0.25), 0 4px 20px rgba(0,0,0,0.5);
+
+  --header-bg:     rgba(8,12,24,0.88);
+  --header-border: rgba(255,255,255,0.07);
+
+  --pulse-bg:    rgba(109,106,255,0.09);
+  --pulse-border: rgba(109,106,255,0.28);
+
+  --banner-bg: linear-gradient(135deg, rgba(109,106,255,0.14) 0%, rgba(16,185,129,0.09) 100%);
+  --banner-border: rgba(109,106,255,0.28);
+
+  --code-bg:     rgba(109,106,255,0.12);
+  --code-border: rgba(109,106,255,0.35);
+  --code-text:   #a5a3ff;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BASE
+══════════════════════════════════════════════════════════ */
 html {
   scroll-behavior: smooth;
 }
@@ -56,22 +142,41 @@ body {
   min-height: 100vh;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Animated gradient mesh background */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  background: var(--bg-mesh-a);
+  animation: meshDrift 18s ease-in-out infinite alternate;
+}
+body::after {
+  background: var(--bg-mesh-b);
+  animation: meshDrift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes meshDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3%, 4%) scale(1.05); }
+  100% { transform: translate(-3%, -2%) scale(0.98); }
+}
+
+/* All content sits above the mesh */
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
-}
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

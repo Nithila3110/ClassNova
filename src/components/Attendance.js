@@ -24,6 +24,7 @@ function Attendance() {
     try {
       await addDoc(collection(db, "attendance"), {
         name: trimmed,
+        sessionId: "session1",
         time: serverTimestamp(),
       });
       setName("");

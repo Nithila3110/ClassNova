@@ -2,20 +2,34 @@ import React, { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase";
 
-
-
-// Muted, warm avatar palette — no neon
 const AVATAR_BG = [
   "#7c6d64", "#5a7a6e", "#6d6a8a", "#8a6d5a", "#6a7a5a",
 ];
+
+/** Returns 8am and 6pm of today as ms timestamps */
+function todayWindow() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 8, 0, 0, 0);
+  const end   = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 18, 0, 0, 0);
+  return { start: start.getTime(), end: end.getTime() };
+}
 
 function StudentList() {
   const [students, setStudents] = useState([]);
 
   useEffect(() => {
+    const { start, end } = todayWindow();
+
     const unsubscribe = onSnapshot(collection(db, "attendance"), (snapshot) => {
       const list = snapshot.docs
         .map((doc) => doc.data())
+        // Only show today's 8am–6pm check-ins
+        .filter((s) => {
+          const t = s.time?.seconds
+            ? s.time.seconds * 1000
+            : s.time ? new Date(s.time).getTime() : 0;
+          return t >= start && t <= end;
+        })
         .sort((a, b) => (b.time?.seconds ?? 0) - (a.time?.seconds ?? 0));
       setStudents(list);
     });
@@ -38,7 +52,7 @@ function StudentList() {
         <div className="card-icon-wrap students">👥</div>
         <div>
           <div className="card-title">Student List</div>
-          <div className="card-meta">Sorted by check-in time</div>
+          <div className="card-meta">Today's check-ins (8am – 6pm)</div>
         </div>
         {students.length > 0 && (
           <div className="card-badge live" style={{ marginLeft: "auto" }}>
@@ -50,7 +64,7 @@ function StudentList() {
       {students.length === 0 ? (
         <div className="empty-state">
           <span className="empty-state-icon">🎓</span>
-          <p>No students checked in yet</p>
+          <p>No students checked in today yet</p>
         </div>
       ) : (
         <div className="student-list">

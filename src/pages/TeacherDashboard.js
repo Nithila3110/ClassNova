@@ -4,8 +4,11 @@ import Dashboard   from "../components/Dashboard";
 import StudentList from "../components/StudentList";
 import CreatePoll  from "../components/CreatePoll";
 import PollResults from "../components/PollResults";
+import PulseInsight       from "../components/PulseInsight";
+import ImpactBanner       from "../components/ImpactBanner";
+import { TeacherSessionCode } from "../components/SessionCode";
 
-function TeacherDashboard({ onLogout }) {
+function TeacherDashboard({ onLogout, theme, toggleTheme }) {
   return (
     <div className="app-wrapper">
       <header className="app-header">
@@ -18,7 +21,11 @@ function TeacherDashboard({ onLogout }) {
             <div className="header-subtitle">Teacher Dashboard</div>
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+
+        {/* Session Code — live Firestore backed */}
+        <TeacherSessionCode />
+
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div className="header-role-badge teacher-badge">
             <TeacherIcon size={14} />
             <span>Teacher</span>
@@ -27,11 +34,27 @@ function TeacherDashboard({ onLogout }) {
             <span className="dot" />
             <span>Live Session</span>
           </div>
+          {/* Theme toggle */}
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
           <button className="logout-btn" onClick={onLogout}>Sign Out</button>
         </div>
       </header>
 
       <main className="app-main">
+        {/* Impact Banner — for judges */}
+        <ImpactBanner />
+
+        {/* ClassNova Pulse — AI Insight Engine (spans full width) */}
+        <div style={{ marginBottom: "18px" }}>
+          <PulseInsight />
+        </div>
+
         <div className="main-grid">
           <div className="card"><Dashboard /></div>
           <div className="card"><StudentList /></div>
