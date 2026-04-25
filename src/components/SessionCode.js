@@ -51,7 +51,7 @@ export function TeacherSessionCode() {
 
   return (
     <div className="session-code-block">
-      <div className="session-code-label">Class Session Code</div>
+      <div className="session-code-label">Session Code</div>
       <div className="session-code-row">
         <div className="session-code-value">{code}</div>
         <button
@@ -59,7 +59,7 @@ export function TeacherSessionCode() {
           onClick={handleCopy}
           title="Copy code"
         >
-          {copied ? "✓ Copied" : "Copy"}
+          {copied ? "✓" : "Copy"}
         </button>
         <button
           className="session-code-btn regen-btn"
@@ -69,7 +69,6 @@ export function TeacherSessionCode() {
           ↺ New
         </button>
       </div>
-      <div className="session-code-hint">Share this with your students</div>
     </div>
   );
 }

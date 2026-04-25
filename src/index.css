@@ -82,8 +82,8 @@
   --bg-page:   #080c18;
   --bg-card:   rgba(18, 24, 42, 0.72);
   --bg-card-solid: #0f1628;
-  --bg-subtle: rgba(22, 30, 54, 0.8);
-  --bg-input:  rgba(22, 30, 54, 0.9);
+  --bg-subtle: rgba(30, 40, 68, 0.85);
+  --bg-input:  rgba(28, 38, 64, 0.95);
   --bg-mesh-a: radial-gradient(ellipse 80% 60% at 20% 0%,  rgba(109,106,255,0.22) 0%, transparent 65%);
   --bg-mesh-b: radial-gradient(ellipse 70% 50% at 80% 100%, rgba(16,185,129,0.14) 0%, transparent 65%);
   --bg-glass-border: rgba(255,255,255,0.08);
@@ -93,8 +93,8 @@
   --border-glow:  rgba(109,106,255,0.35);
 
   --text-primary:   #f0f0ff;
-  --text-secondary: #9da4c4;
-  --text-muted:     #5c6380;
+  --text-secondary: #adb5d4;
+  --text-muted:     #8890b0;
 
   --accent:        #8b89ff;
   --accent-soft:   rgba(139, 137, 255, 0.12);

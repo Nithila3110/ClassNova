@@ -19,6 +19,7 @@
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--header-border);
   transition: background 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
 }
 
 .header-brand {
@@ -192,6 +193,16 @@
 }
 
 .input-group input::placeholder { color: var(--text-muted); }
+
+[data-theme="dark"] .input-group input::placeholder {
+  color: #adb5d4;
+}
+
+[data-theme="dark"] .input-group input {
+  color: #f0f0ff;
+  background: rgba(28, 38, 64, 0.95);
+  border-color: rgba(109, 106, 255, 0.2);
+}
 
 .input-group input:focus {
   border-color: var(--border-focus);
@@ -985,7 +996,7 @@
 
 .duration-btn:hover {
   border-color: var(--border-focus);
-  background: #fff;
+  background: var(--bg-card-solid);
   color: var(--text-primary);
 }
 
@@ -993,6 +1004,18 @@
   background: var(--text-primary);
   border-color: var(--text-primary);
   color: #fff;
+}
+
+[data-theme="dark"] .duration-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+[data-theme="dark"] .duration-btn:hover {
+  background: rgba(139, 137, 255, 0.15);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
 }
 
 /* ===== ATTENDANCE RESET INFO ===== */
@@ -1059,19 +1082,24 @@
 .session-code-block {
   background: var(--code-bg);
   border: 1px solid var(--code-border);
-  border-radius: 12px;
-  padding: 8px 14px;
+  border-radius: 10px;
+  padding: 5px 12px;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 180px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 40px;
 }
 .session-code-label {
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   font-weight: 700;
   color: var(--code-text);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  opacity: 0.7;
+  line-height: 1;
 }
 .session-code-row {
   display: flex;
@@ -1080,24 +1108,23 @@
 }
 .session-code-value {
   font-family: 'Outfit', 'DM Sans', monospace;
-  font-size: 1.4rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--code-text);
-  letter-spacing: 0.18em;
-  flex: 1;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  line-height: 1;
 }
 .session-code-hint {
-  font-size: 0.62rem;
-  color: var(--text-muted);
-  margin-top: 1px;
+  display: none;
 }
 .session-code-btn {
-  padding: 3px 9px;
-  border-radius: 7px;
+  padding: 3px 8px;
+  border-radius: 6px;
   border: 1px solid var(--code-border);
   background: var(--accent-soft);
   color: var(--code-text);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   cursor: pointer;
   transition: background var(--transition), transform var(--transition);
